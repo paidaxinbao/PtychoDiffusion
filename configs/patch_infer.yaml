@@ -1,0 +1,42 @@
+device: "cuda:0"
+patch_size: 512
+use_adaptive: false  # 是否使用自适应采样（暂不可用）
+save_visualization: true
+
+save_intermediate: false
+
+base_ch: [64, 128, 256, 256]
+attn_layers: "last1"
+num_attention_heads: 8
+attention_head_dim: 64
+
+ddim:
+  num_train_timesteps: 1000
+  num_inference_steps: 50
+  eta: 0.0
+
+guidance:
+  scale: 1.5   # classifier-free guidance scale (>=1)
+  grad_type: "sqrt_mse"   # "poisson" or "sqrt_mse" or "norm2"
+  beta: 1.0
+  fft_pad: 0
+  eps: 1e-8
+  mini_batch: 1
+
+dc:
+  type: "dm"   # "pie" or "dm"
+  steps: 4
+  lr: 1.0
+  fft_pad: 0
+
+tile:
+  size: 512
+  overlap: 64
+
+data:
+  root: "./data/simulated"
+  split: "test"
+  file_name: "test_data.h5"
+  positions: "all"  # 或列表
+  probe_path: "probe.npy"
+  orientation: 1  # 按照ptypy的逻辑 

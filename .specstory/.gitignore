@@ -1,0 +1,32 @@
+# SpecStory project identity file
+/.project.json
+# SpecStory explanation file
+/.what-is-this.md
+# 忽略所有图片
+/images/**
+# 忽略所有非.py文件
+**/*.pyc
+# 忽略所有缓存文件
+**/*.cache
+# 忽略所有日志文件
+**/*.log
+# 忽略所有临时文件
+**/*.tmp
+# 忽略所有备份文件
+**/*.bak
+# 忽略所有锁文件
+**/*.lock
+# 忽略所有临时文件
+**/*.tmp
+# 忽略所有.pyc文件
+**/*.pyc
+# 忽略所有.pyo文件
+**/*.pyo
+# 忽略所有.pyd文件
+**/*.pyd
+# 忽略所有.pyw文件
+**/*.pyw
+# 忽略所有.pyz文件
+**/*.pyz
+# 忽略所有.pywz文件
+**/*.pywz
