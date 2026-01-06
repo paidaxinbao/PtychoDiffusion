@@ -58,6 +58,8 @@ data/
 │   └── ...
 ```
 
+You can download validation `.h5` files from [IHEPBox](https://ihepbox.ihep.ac.cn/ihepbox/index.php/s/pTc6H9obRtTFdqr).
+
 #### Simulation Data Generation
 Use `scripts/gen_data.py` to generate data. **Note:** Before running, you must modify `obj_root_path` (path for natural images) and `probe_root_path` (path for probe data) in the script. 
 - You can set `obj_root_path` to the `./pic/` directory provided in this repository, which contains JPEG images that can be used to generate the `.h5` simulation files.
@@ -162,6 +164,8 @@ data/
 ├── probe_type_B/
 │   └── ...
 ```
+
+验证用的 `.h5` 文件可以从 [IHEPBox](https://ihepbox.ihep.ac.cn/ihepbox/index.php/s/pTc6H9obRtTFdqr) 下载。
 
 #### 仿真数据生成
 使用 `scripts/gen_data.py` 生成数据。**注意：** 在运行前需要修改脚本中的 `obj_root_path`（存放自然图像的路径）和 `probe_root_path`（存放探针数据的路径）。
