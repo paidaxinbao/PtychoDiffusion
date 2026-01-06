@@ -16,42 +16,37 @@ pretrained_path: "runwayml/stable-diffusion-v1-5"
 local_files_only: true
 pretrained_subfolder: "unet"
 
-# TensorBoard 配置
-log_dir: "./runs"  # TensorBoard日志目录
-exp_name: "patch_diffusion_real_data"  # 实验名称
-log_interval: 50  # 记录间隔(步数)
+# TensorBoard
+log_dir: "./runs"
+exp_name: "patch_diffusion_real_data"
+log_interval: 50 
 
 scheduler:
   num_train_timesteps: 1000
 
 guidance:
-  cf_dropout: 0.1   # classifier-free: 丢条件概率
+  cf_dropout: 0.1
 
 loss:
   use_phys: false
   lambda_phys: 0.1
-  phys_type: "sqrt_mse"  # or poisson
+  phys_type: "sqrt_mse"
 
 data:
   root: "/home/panxy/jiang/MPT-FORK-MPT_dev/output/"
   probe_root: "/home/panxy/jiang/git-test-vfinal/probe"
   fft_pad: 0
-  scale_mode: "per_dataset"  # or per_sample
+  scale_mode: "per_dataset"
   
-  # 数据加载模式配置
-  # 注意：您的数据结构是 output/probe_type/train(test)/*.h5
-  use_mixed_dataset: true  # 使用混合数据集模式（适合多个探针目录）
+
+  use_mixed_dataset: true
   use_spatial_parallel: true
   
-  max_files: 100  # 每个探针目录最大文件数量限制
-  max_dirs: 10  # 最大探针目录数量限制
-  
-  # 混合数据集概率分布（可选，默认按数据集大小自动分配）
-  # dataset_prob: [0.3, 0.3, 0.4]  # 根据您的探针目录数量调整
+  max_files: 100 
+  max_dirs: 10  
 
   clean_data: true
 
-# 数据增强配置
 data_augment:
   random_flip: true
   random_rotation: true
@@ -60,28 +55,22 @@ data_augment:
   random_crop: true
   crop_size: 512
 
-# 学习率调度器
 lr_scheduler:
   type: "cosine"  # cosine, step, plateau
   T_max: 100
   eta_min: 1.0e-6
 
-# EMA配置
 use_ema: true
 ema_decay: 0.999
 
-# 检查点配置
 checkpoint_dir: "./experiments"
 save_interval: 10
-# 微调：只加载权重，从 epoch=0 开始（不恢复 optimizer / lr_scheduler）
-finetune_from: null  # 例如: "/path/to/checkpoint_best.pt"
 
-# 断点续训：恢复 optimizer / lr_scheduler / epoch（若 ckpt epoch+1 >= epochs 会直接报错提示）
-resume_from: null  # 例如: "/path/to/checkpoint_latest.pt"
+finetune_from: null  # "/path/to/checkpoint_best.pt"
 
-# 梯度裁剪
+resume_from: null  # "/path/to/checkpoint_latest.pt"
+
 grad_clip_norm: 1.0
 
-# 条件编码器配置
 cond_dim: 768
 use_cond_attention: true

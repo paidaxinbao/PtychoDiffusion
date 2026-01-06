@@ -1,6 +1,6 @@
 device: "cuda:0"
 patch_size: 512
-use_adaptive: false  # 是否使用自适应采样（暂不可用）
+use_adaptive: false
 save_visualization: true
 
 save_intermediate: false
@@ -37,6 +37,6 @@ data:
   root: "./data/simulated"
   split: "test"
   file_name: "test_data.h5"
-  positions: "all"  # 或列表
+  positions: "all"
   probe_path: "probe.npy"
-  orientation: 1  # 按照ptypy的逻辑 
+  orientation: 1
